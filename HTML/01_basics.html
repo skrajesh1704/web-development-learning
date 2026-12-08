@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!--
+  <!DOCTYPE html> tells the browser this document uses HTML5.
+  It must be the very first line in an HTML file.
+-->
+<html lang="en">
+  <!-- <html> is the root element; lang="en" helps screen readers and search engines. -->
+
+  <head>
+    <!-- <head> contains metadata about the page (not displayed directly on the page). -->
+    <meta charset="UTF-8" />
+    <!-- UTF-8 supports almost all characters and symbols worldwide. -->
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Makes the page responsive on mobile devices by matching screen width. -->
+
+    <title>01 - HTML Basics</title>
+    <!-- <title> sets the text shown in the browser tab and bookmarks. -->
+  </head>
+
+  <body>
+    <!-- <body> contains everything visible to the user on the web page. -->
+
+    <!-- =========================================================
+         1. PARAGRAPHS, LINE BREAKS & HORIZONTAL RULES
+         ========================================================= -->
+    <h1>HTML Basics</h1>
+    <p>
+      This is a paragraph. Browsers automatically add space before and after a
+      <code>&lt;p&gt;</code> element, and collapse extra spaces or line breaks
+      inside the source code.
+    </p>
+
+    <p>
+      Use <code>&lt;br&gt;</code> when you need a line break<br />
+      inside the same paragraph (for example, in an address or poem).
+    </p>
+
+    <!-- <hr> represents a thematic break between sections -->
+    <hr />
+
+    <!-- =========================================================
+         2. TEXT FORMATTING (INLINE ELEMENTS)
+         ========================================================= -->
+    <h2>Text Formatting</h2>
+    <p>
+      <strong>Strong text</strong> indicates high importance (usually bold).<br />
+      <em>Emphasized text</em> adds stress emphasis (usually italic).<br />
+      <mark>Marked text</mark> highlights relevant content.<br />
+      <small>Small text</small> is used for side comments or fine print.<br />
+      <del>Deleted text</del> and <ins>inserted text</ins> show edits.<br />
+      Subscript: H<sub>2</sub>O | Superscript: x<sup>2</sup>
+    </p>
+
+    <hr />
+
+    <!-- =========================================================
+         3. LINKS (ANCHOR TAGS)
+         ========================================================= -->
+    <h2>Links</h2>
+    <ul>
+      <li>
+        <!-- External link: target="_blank" opens in a new tab; rel="noopener noreferrer" improves security -->
+        <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener noreferrer">
+          MDN HTML Documentation (opens in new tab)
+        </a>
+      </li>
+      <li>
+        <!-- Relative link to another file in the same folder -->
+        <a href="02_headings.html">Go to 02_headings.html</a>
+      </li>
+      <li>
+        <!-- Email link -->
+        <a href="mailto:example@example.com">Send an email</a>
+      </li>
+      <li>
+        <!-- Page anchor link jumping to an element with id="lists" -->
+        <a href="#lists">Jump to Lists section below</a>
+      </li>
+    </ul>
+
+    <hr />
+
+    <!-- =========================================================
+         4. IMAGES
+         ========================================================= -->
+    <h2>Images</h2>
+    <!--
+      <img> is a void (self-closing) element.
+      - src: path or URL to the image
+      - alt: descriptive text for screen readers and if the image fails to load
+      - width / height: helps prevent layout shift while the image loads
+    -->
+    <img
+      src="https://via.placeholder.com/300x150?text=HTML+Basics"
+      alt="Placeholder banner reading HTML Basics"
+      width="300"
+      height="150"
+    />
+
+    <hr />
+
+    <!-- =========================================================
+         5. LISTS (UNORDERED, ORDERED, DESCRIPTION)
+         ========================================================= -->
+    <h2 id="lists">Lists</h2>
+
+    <h3>Unordered List (&lt;ul&gt;)</h3>
+    <!-- Used when item order does not matter -->
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+    </ul>
+
+    <h3>Ordered List (&lt;ol&gt;)</h3>
+    <!-- Used when sequence/order matters -->
+    <ol>
+      <li>Plan the structure</li>
+      <li>Write semantic HTML</li>
+      <li>Style with CSS</li>
+    </ol>
+
+    <h3>Description List (&lt;dl&gt;)</h3>
+    <!-- Used for key-value pairs, glossaries, or metadata -->
+    <dl>
+      <dt>HTML</dt>
+      <dd>HyperText Markup Language — structures web content.</dd>
+
+      <dt>DOM</dt>
+      <dd>Document Object Model — tree representation of the page.</dd>
+    </dl>
+
+    <hr />
+
+    <!-- =========================================================
+         6. BLOCK VS INLINE CONTAINERS (<div> AND <span>)
+         ========================================================= -->
+    <h2>Block vs Inline Elements</h2>
+    <!-- <div> is a generic block-level container (starts on a new line, takes full width) -->
+    <div>
+      This is a <code>&lt;div&gt;</code> block container.
+      <!-- <span> is a generic inline container (stays on the same line) -->
+      <span>This <code>&lt;span&gt;</code> sits inline inside it.</span>
+    </div>
+  </body>
+</html>

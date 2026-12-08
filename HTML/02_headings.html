@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>02 - HTML Headings &amp; Text Hierarchy</title>
+  </head>
+
+  <body>
+    <!-- =========================================================
+         1. HEADING LEVELS (<h1> TO <h6>)
+         ========================================================= -->
+    <!--
+      HTML provides six heading levels: <h1> (most important) to <h6> (least important).
+      Best practices:
+      - Use only ONE <h1> per page for the main topic/title.
+      - Do NOT skip heading levels (e.g., avoid jumping from <h1> directly to <h3>).
+      - Choose headings for document structure and accessibility, not for font size (use CSS for styling).
+    -->
+
+    <h1>Main Page Title (h1)</h1>
+    <p>
+      Screen readers and search engines use headings to build an outline of your
+      page.
+    </p>
+
+    <h2>Section Heading (h2)</h2>
+    <p>Represents a major section under the main page title.</p>
+
+    <h3>Subsection Heading (h3)</h3>
+    <p>Breaks down an <code>&lt;h2&gt;</code> section into smaller topics.</p>
+
+    <h4>Sub-subsection Heading (h4)</h4>
+    <p>Used for deeper nesting inside an <code>&lt;h3&gt;</code>.</p>
+
+    <h5>Minor Heading (h5)</h5>
+    <p>Rarely needed, except in very detailed technical documents.</p>
+
+    <h6>Smallest Heading (h6)</h6>
+    <p>The lowest-level heading in HTML.</p>
+
+    <hr />
+
+    <!-- =========================================================
+         2. GROUPING HEADING WITH A SUBTITLE (<hgroup>)
+         ========================================================= -->
+    <h2>Grouping a Heading and Subtitle</h2>
+    <!--
+      <hgroup> groups a heading with related secondary content such as a subtitle or tagline.
+    -->
+    <hgroup>
+      <h3>Web Development Roadmap</h3>
+      <p>From foundational markup to full-stack applications</p>
+    </hgroup>
+
+    <hr />
+
+    <!-- =========================================================
+         3. STRUCTURED DOCUMENT OUTLINE EXAMPLE
+         ========================================================= -->
+    <h2>Example: Article Outline</h2>
+    <article>
+      <h3>Understanding Web Accessibility</h3>
+      <p>Accessible markup ensures everyone can navigate your site.</p>
+
+      <h4>Keyboard Navigation</h4>
+      <p>Interactive elements should be reachable using the Tab key.</p>
+
+      <h4>Heading Structure</h4>
+      <p>
+        Assistive technologies often let users jump directly between headings.
+      </p>
+    </article>
+
+    <hr />
+
+    <!-- =========================================================
+         4. QUOTES, ABBREVIATIONS & PREFORMATTED TEXT
+         ========================================================= -->
+    <h2>Related Text Elements</h2>
+
+    <!-- <blockquote> is for extended quotations; cite attribute can hold the source URL -->
+    <blockquote cite="https://www.w3.org/WAI/">
+      "The power of the Web is in its universality. Access by everyone regardless
+      of disability is an essential aspect."
+      <footer>— <cite>Tim Berners-Lee</cite></footer>
+    </blockquote>
+
+    <!-- <q> is for short inline quotations -->
+    <p>
+      As the saying goes, <q>write HTML for meaning, CSS for presentation</q>.
+    </p>
+
+    <!-- <abbr> defines an abbreviation or acronym; title shows the full phrase on hover -->
+    <p>
+      <abbr title="HyperText Markup Language">HTML</abbr> is the backbone of
+      every web page.
+    </p>
+
+    <!-- <pre> preserves spaces, tabs, and line breaks exactly as written -->
+    <pre>
+Line 1: Preserved spacing
+    Line 2: Indented with spaces
+    </pre>
+  </body>
+</html>
