@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>06 - HTML Media</title>
+  </head>
+
+  <body>
+    <h1>HTML Media Elements</h1>
+    <p>
+      Modern HTML supports images, audio, video, inline vector graphics, and
+      embedded frames natively without plugins.
+    </p>
+
+    <!-- =========================================================
+         1. RESPONSIVE IMAGES (<picture>, <source>, <img>)
+         ========================================================= -->
+    <h2>1. Responsive Images with &lt;picture&gt;</h2>
+    <!--
+      <picture> lets the browser pick the best image based on screen size or format.
+      The <img> element at the end is required as the fallback and provides alt text.
+    -->
+    <figure>
+      <picture>
+        <source
+          media="(min-width: 800px)"
+          srcset="https://via.placeholder.com/720x240?text=Desktop+Banner"
+        />
+        <source
+          media="(min-width: 450px)"
+          srcset="https://via.placeholder.com/450x200?text=Tablet+Banner"
+        />
+        <img
+          src="https://via.placeholder.com/320x180?text=Mobile+Banner"
+          alt="Responsive banner adapting to viewport width"
+          loading="lazy"
+        />
+      </picture>
+      <figcaption>
+        Resize the browser window to see <code>&lt;picture&gt;</code> switch
+        sources (with <code>loading="lazy"</code>).
+      </figcaption>
+    </figure>
+
+    <hr />
+
+    <!-- =========================================================
+         2. AUDIO (<audio>)
+         ========================================================= -->
+    <h2>2. Audio Player (&lt;audio&gt;)</h2>
+    <!--
+      Attributes:
+      - controls: displays play/pause, timeline, and volume controls
+      - preload="metadata": loads duration/metadata without downloading the full file
+      Multiple <source> elements provide format fallbacks (MP3, OGG).
+    -->
+    <audio controls preload="metadata">
+      <source src="sample-audio.mp3" type="audio/mpeg" />
+      <source src="sample-audio.ogg" type="audio/ogg" />
+      Your browser does not support the HTML5 audio element.
+    </audio>
+
+    <hr />
+
+    <!-- =========================================================
+         3. VIDEO (<video> AND <track>)
+         ========================================================= -->
+    <h2>3. Video Player (&lt;video&gt;)</h2>
+    <!--
+      Attributes:
+      - controls: shows native playback UI
+      - width / height: reserves layout space
+      - poster: thumbnail image shown before playback starts
+      - muted / loop / autoplay: note browsers usually block autoplay unless muted
+      - <track>: adds captions or subtitles (.vtt file) for accessibility
+    -->
+    <video
+      controls
+      width="480"
+      height="270"
+      poster="https://via.placeholder.com/480x270?text=Video+Poster"
+      preload="metadata"
+    >
+      <source src="sample-video.mp4" type="video/mp4" />
+      <source src="sample-video.webm" type="video/webm" />
+      <track
+        src="captions-en.vtt"
+        kind="captions"
+        srclang="en"
+        label="English"
+        default
+      />
+      Your browser does not support the HTML5 video element.
+    </video>
+
+    <hr />
+
+    <!-- =========================================================
+         4. INLINE VECTOR GRAPHICS (<svg>)
+         ========================================================= -->
+    <h2>4. Inline SVG (&lt;svg&gt;)</h2>
+    <!--
+      SVG (Scalable Vector Graphics) stays sharp at any zoom level.
+      role="img" and aria-labelledby make inline SVGs accessible.
+    -->
+    <svg
+      width="160"
+      height="100"
+      viewBox="0 0 160 100"
+      role="img"
+      aria-labelledby="svg-title"
+    >
+      <title id="svg-title">Blue rounded rectangle with a yellow circle</title>
+      <rect x="5" y="5" width="150" height="90" rx="12" fill="#2563eb" />
+      <circle cx="80" cy="50" r="24" fill="#facc15" />
+    </svg>
+
+    <hr />
+
+    <!-- =========================================================
+         5. EMBEDDED CONTENT (<iframe>)
+         ========================================================= -->
+    <h2>5. Inline Frame (&lt;iframe&gt;)</h2>
+    <!--
+      <iframe> embeds another HTML page or external widget (maps, videos, etc.).
+      Always include a descriptive "title" attribute for screen readers.
+      "loading='lazy'" defers loading offscreen frames.
+    -->
+    <iframe
+      title="Example embedded HTML page"
+      src="01_basics.html"
+      width="100%"
+      height="260"
+      loading="lazy"
+    ></iframe>
+  </body>
+</html>

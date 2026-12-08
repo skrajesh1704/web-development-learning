@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>05 - Semantic HTML</title>
+  </head>
+
+  <body>
+    <!--
+      Semantic HTML uses tags that describe the MEANING of the content,
+      not just how it looks. This helps:
+      1. Accessibility (screen readers can navigate by landmarks)
+      2. SEO (search engines understand page structure)
+      3. Maintainability (easier for developers to read)
+    -->
+
+    <!-- =========================================================
+         1. <header> AND <nav>
+         ========================================================= -->
+    <!-- <header> introduces the page or a section (logo, title, nav) -->
+    <header>
+      <h1>Web Dev Learning Journal</h1>
+      <p>Documenting HTML, CSS, and JavaScript milestones</p>
+
+      <!-- <nav> wraps major navigation links; aria-label distinguishes multiple navs -->
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#articles">Articles</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- =========================================================
+         2. <main>, <section>, <article> AND <aside>
+         ========================================================= -->
+    <!-- <main> holds the dominant, unique content of the page (only one per page) -->
+    <main>
+      <!-- <section> groups thematically related content, usually with a heading -->
+      <section id="articles">
+        <h2>Recent Articles</h2>
+
+        <!-- <article> represents self-contained content that makes sense on its own -->
+        <article>
+          <header>
+            <h3>Why Semantic Markup Matters</h3>
+            <p>
+              Published on
+              <!-- <time> provides a machine-readable date via datetime -->
+              <time datetime="2026-12-09">December 9, 2026</time>
+            </p>
+          </header>
+
+          <p>
+            Replacing generic <code>&lt;div&gt;</code> soup with semantic tags
+            like <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, and
+            <code>&lt;nav&gt;</code> gives your page built-in structure.
+          </p>
+
+          <!-- <figure> + <figcaption> associate media/diagrams with a caption -->
+          <figure>
+            <pre><code>&lt;header&gt; -&gt; &lt;nav&gt; -&gt; &lt;main&gt; -&gt; &lt;footer&gt;</code></pre>
+            <figcaption>
+              Figure 1: Typical top-level semantic page landmarks.
+            </figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <!-- <aside> holds content tangentially related to the main content (e.g., sidebar) -->
+      <aside>
+        <h2>Quick Tip</h2>
+        <p>
+          Use a <code>&lt;button&gt;</code> for actions and an
+          <code>&lt;a&gt;</code> for navigation—never use a clickable
+          <code>&lt;div&gt;</code> when a native element exists.
+        </p>
+      </aside>
+
+      <!-- =========================================================
+           3. INTERACTIVE SEMANTICS (<details> & <summary>)
+           ========================================================= -->
+      <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+
+        <!-- <details> creates a native expandable/collapsible widget without JavaScript -->
+        <details>
+          <summary>When should I use &lt;div&gt; instead of &lt;section&gt;?</summary>
+          <p>
+            Use <code>&lt;div&gt;</code> purely for styling or layout wrappers.
+            Use <code>&lt;section&gt;</code> when the content forms a meaningful
+            thematic section of the document.
+          </p>
+        </details>
+
+        <details>
+          <summary>Can I have multiple &lt;header&gt; or &lt;footer&gt; elements?</summary>
+          <p>
+            Yes! Both can be used inside <code>&lt;article&gt;</code> or
+            <code>&lt;section&gt;</code> elements in addition to the page
+            level.
+          </p>
+        </details>
+      </section>
+    </main>
+
+    <!-- =========================================================
+         4. <footer> AND <address>
+         ========================================================= -->
+    <footer id="contact">
+      <!-- <address> represents contact information for the author or page owner -->
+      <address>
+        Written by Learning Developer &bull;
+        <a href="mailto:dev@example.com">dev@example.com</a>
+      </address>
+      <p><small>&copy; 2026 Web Development Learning</small></p>
+    </footer>
+  </body>
+</html>
