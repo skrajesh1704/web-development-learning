@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>03 - HTML Tables</title>
+    <!-- Minimal CSS so table borders and spacing are easy to see in the browser -->
+    <style>
+      table {
+        border-collapse: collapse;
+        margin-bottom: 24px;
+        width: 100%;
+        max-width: 700px;
+      }
+      th,
+      td {
+        border: 1px solid #999;
+        padding: 8px 12px;
+        text-align: left;
+      }
+      thead {
+        background-color: #f0f0f0;
+      }
+      tfoot {
+        font-weight: bold;
+        background-color: #fafafa;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>HTML Tables</h1>
+    <p>
+      Tables are used for <strong>tabular data</strong> (rows and columns), not
+      for page layout.
+    </p>
+
+    <!-- =========================================================
+         1. SEMANTIC TABLE STRUCTURE
+         ========================================================= -->
+    <h2>1. Basic Semantic Table</h2>
+    <!--
+      Key elements:
+      - <table>: wraps the entire table
+      - <caption>: accessible title for the table (should be first child of <table>)
+      - <thead>, <tbody>, <tfoot>: group header, body, and footer rows
+      - <tr>: table row
+      - <th>: header cell (use scope="col" or scope="row" for screen readers)
+      - <td>: standard data cell
+    -->
+    <table>
+      <caption>
+        Front-End Learning Progress
+      </caption>
+
+      <thead>
+        <tr>
+          <th scope="col">Topic</th>
+          <th scope="col">Status</th>
+          <th scope="col">Hours Spent</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr>
+          <th scope="row">HTML Basics</th>
+          <td>Completed</td>
+          <td>4</td>
+        </tr>
+        <tr>
+          <th scope="row">CSS Flexbox &amp; Grid</th>
+          <td>In Progress</td>
+          <td>6</td>
+        </tr>
+        <tr>
+          <th scope="row">JavaScript DOM</th>
+          <td>Planned</td>
+          <td>0</td>
+        </tr>
+      </tbody>
+
+      <tfoot>
+        <tr>
+          <th scope="row" colspan="2">Total Hours</th>
+          <td>10</td>
+        </tr>
+      </tfoot>
+    </table>
+
+    <!-- =========================================================
+         2. COLSPAN AND ROWSPAN
+         ========================================================= -->
+    <h2>2. Merging Cells with <code>colspan</code> and <code>rowspan</code></h2>
+    <!--
+      - colspan="N": stretches a cell across N columns
+      - rowspan="N": stretches a cell across N rows
+    -->
+    <table>
+      <caption>
+        Weekly Study Schedule
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Time</th>
+          <th scope="col">Monday</th>
+          <th scope="col">Tuesday</th>
+          <th scope="col">Wednesday</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">09:00 - 10:00</th>
+          <!-- Spans 2 rows (09:00 and 10:00) in the Monday column -->
+          <td rowspan="2">HTML &amp; Accessibility Workshop</td>
+          <td>CSS Selectors</td>
+          <td>JavaScript Basics</td>
+        </tr>
+        <tr>
+          <th scope="row">10:00 - 11:00</th>
+          <!-- Monday cell is omitted here because it was occupied by rowspan="2" above -->
+          <!-- Spans 2 columns (Tuesday and Wednesday) -->
+          <td colspan="2">Pair Programming Practice</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- =========================================================
+         3. STYLING COLUMNS WITH <colgroup>
+         ========================================================= -->
+    <h2>3. Column Grouping (&lt;colgroup&gt;)</h2>
+    <!--
+      <colgroup> lets you apply styles or attributes to entire columns
+      without repeating them on every <td>.
+    -->
+    <table>
+      <caption>
+        Product Inventory
+      </caption>
+      <colgroup>
+        <col style="background-color: #f9f9f9" />
+        <col span="2" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">Item</th>
+          <th scope="col">In Stock</th>
+          <th scope="col">Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Mechanical Keyboard</td>
+          <td>12</td>
+          <td>$89</td>
+        </tr>
+        <tr>
+          <td>USB-C Hub</td>
+          <td>25</td>
+          <td>$35</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>04 - HTML Forms</title>
+    <style>
+      form {
+        max-width: 520px;
+      }
+      fieldset {
+        margin-bottom: 16px;
+        padding: 12px 16px;
+      }
+      .field {
+        margin-bottom: 12px;
+      }
+      label {
+        display: inline-block;
+        margin-bottom: 4px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>HTML Forms</h1>
+    <p>
+      Forms collect user input and send it to a server or handle it with
+      JavaScript.
+    </p>
+
+    <!--
+      <form> attributes:
+      - action: URL where form data is submitted ("#" stays on current page for demo)
+      - method: HTTP method ("GET" appends data to URL; "POST" sends it in request body)
+    -->
+    <form action="#" method="post">
+      <!-- =========================================================
+           1. TEXT, EMAIL, PASSWORD & VALIDATION
+           ========================================================= -->
+      <fieldset>
+        <!-- <fieldset> groups related inputs; <legend> provides its caption -->
+        <legend>Account Details</legend>
+
+        <div class="field">
+          <!-- Always pair <label for="..."> with the input's id="..." for accessibility -->
+          <label for="username">Username (required):</label><br />
+          <input
+            type="text"
+            id="username"
+            name="username"
+            placeholder="e.g. alex_dev"
+            minlength="3"
+            maxlength="20"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="email">Email (required):</label><br />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="alex@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="field">
+          <label for="password">Password (min 8 chars):</label><br />
+          <input
+            type="password"
+            id="password"
+            name="password"
+            minlength="8"
+            required
+          />
+        </div>
+      </fieldset>
+
+      <!-- =========================================================
+           2. NUMBERS, DATES, RANGES & COLOR
+           ========================================================= -->
+      <fieldset>
+        <legend>Additional Input Types</legend>
+
+        <div class="field">
+          <label for="age">Age (13 - 120):</label><br />
+          <input type="number" id="age" name="age" min="13" max="120" value="22" />
+        </div>
+
+        <div class="field">
+          <label for="start-date">Start Date:</label><br />
+          <input type="date" id="start-date" name="start_date" />
+        </div>
+
+        <div class="field">
+          <label for="experience">HTML Confidence (1 - 10):</label><br />
+          <input
+            type="range"
+            id="experience"
+            name="experience"
+            min="1"
+            max="10"
+            value="5"
+          />
+        </div>
+
+        <div class="field">
+          <label for="fav-color">Favorite Color:</label><br />
+          <input type="color" id="fav-color" name="fav_color" value="#3b82f6" />
+        </div>
+      </fieldset>
+
+      <!-- =========================================================
+           3. RADIO BUTTONS & CHECKBOXES
+           ========================================================= -->
+      <fieldset>
+        <legend>Preferences</legend>
+
+        <!-- Radio buttons share the same "name" so only one option can be selected -->
+        <p>Preferred Learning Mode:</p>
+        <input type="radio" id="mode-video" name="learning_mode" value="video" checked />
+        <label for="mode-video">Video Tutorials</label><br />
+
+        <input type="radio" id="mode-docs" name="learning_mode" value="docs" />
+        <label for="mode-docs">Written Documentation</label><br />
+
+        <input type="radio" id="mode-projects" name="learning_mode" value="projects" />
+        <label for="mode-projects">Hands-on Projects</label>
+
+        <!-- Checkboxes allow selecting zero, one, or multiple options -->
+        <p>Topics of Interest:</p>
+        <input type="checkbox" id="topic-html" name="topics" value="html" checked />
+        <label for="topic-html">HTML</label><br />
+
+        <input type="checkbox" id="topic-css" name="topics" value="css" />
+        <label for="topic-css">CSS</label><br />
+
+        <input type="checkbox" id="topic-js" name="topics" value="js" />
+        <label for="topic-js">JavaScript</label>
+      </fieldset>
+
+      <!-- =========================================================
+           4. DROPDOWN (<select>), <datalist> & <textarea>
+           ========================================================= -->
+      <fieldset>
+        <legend>More Controls</legend>
+
+        <div class="field">
+          <label for="track">Choose a Track:</label><br />
+          <select id="track" name="track">
+            <option value="">-- Select an option --</option>
+            <optgroup label="Core Web">
+              <option value="frontend">Front-End Development</option>
+              <option value="backend">Back-End Development</option>
+            </optgroup>
+            <optgroup label="Combined">
+              <option value="fullstack">Full-Stack Development</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <div class="field">
+          <!-- <datalist> provides autocomplete suggestions while still allowing free text -->
+          <label for="editor">Code Editor:</label><br />
+          <input list="editors" id="editor" name="editor" placeholder="Type or pick..." />
+          <datalist id="editors">
+            <option value="VS Code"></option>
+            <option value="Neovim"></option>
+            <option value="WebStorm"></option>
+            <option value="Sublime Text"></option>
+          </datalist>
+        </div>
+
+        <div class="field">
+          <label for="bio">Short Bio:</label><br />
+          <textarea
+            id="bio"
+            name="bio"
+            rows="4"
+            cols="40"
+            placeholder="Tell us what you are building..."
+          ></textarea>
+        </div>
+      </fieldset>
+
+      <!-- =========================================================
+           5. SUBMIT & RESET BUTTONS
+           ========================================================= -->
+      <button type="submit">Submit Form</button>
+      <button type="reset">Reset</button>
+    </form>
+  </body>
+</html>
