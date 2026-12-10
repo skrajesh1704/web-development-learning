@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Basics</title>
+
+    <!--
+      =========================================================
+      THREE WAYS TO APPLY CSS TO HTML
+      1. Inline CSS   -> using the "style" attribute on an element (highest specificity)
+      2. Internal CSS -> using a <style> block inside <head>
+      3. External CSS -> linking a separate .css file with <link> (best practice for larger projects)
+      =========================================================
+    -->
+
+    <!-- 2. Internal CSS: applies to elements on this page only -->
+    <style>
+      /* Class selector: targets any element with class="brown-text" */
+      .brown-text {
+        color: brown;
+      }
+    </style>
+
+    <!-- 3. External CSS: loads rules from style.css (reusable across multiple HTML pages) -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 1. Inline CSS: styles this specific <h1> directly; overrides internal/external rules -->
+    <h1 style="color: blueviolet">Lorem ipsum dolor sit amet.</h1>
+
+    <!-- Styled by the internal .brown-text class rule in <style> above -->
+    <h2 class="brown-text">
+      Lorem, ipsum dolor sit amet consectetur adipisicing elit.
+    </h2>
+
+    <!-- Styled by the external "p { ... }" rule in style.css -->
+    <p>
+      Lorem ipsum dolor sit amet consectetur, adipisicing elit. Enim, quibusdam.
+      Consequuntur autem, cum, labore reiciendis vero deserunt necessitatibus
+      veritatis neque illum eos temporibus beatae sapiente. Ab incidunt ipsum
+      repellendus autem.
+    </p>
+  </body>
+</html>
