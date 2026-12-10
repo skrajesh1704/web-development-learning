@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS Selectors Example</title>
+    <style>
+      /*
+        =========================================================
+        CSS SELECTORS REFERENCE
+        Selectors tell the browser WHICH HTML elements to style.
+        =========================================================
+      */
+
+      /* 1. Universal Selector (*):
+         Matches EVERY element on the page. Commonly used for a basic CSS reset.
+         box-sizing: border-box ensures padding and border are included in width/height. */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      /* 2. Type (Element) Selector (p):
+         Matches all elements with the given tag name (<p>).
+         Note: use "font-size: 16px;" (rather than font-style) to change text size. */
+      p {
+        font-style: 16px;
+        margin-bottom: 10px;
+      }
+
+      /* 3. Class Selector (.highlight):
+         Matches any element with class="highlight". Reusable across multiple elements. */
+      .highlight {
+        background-color: #14a7a5;
+      }
+
+      /* 4. ID Selector (#header):
+         Matches the single unique element with id="header". Has high specificity. */
+      #header {
+        background-color: #267694;
+      }
+
+      /* 5. Attribute Selector (input[type="text"]):
+         Matches <input> elements whose "type" attribute equals "text". */
+      input[type="text"] {
+        border: 2px solid #267694;
+      }
+
+      /* 6. Descendant Selector (article p — space combinator):
+         Matches ALL <p> elements anywhere inside an <article>, at any nesting depth. */
+      article p {
+        font-style: italic;
+        background-color: #fff;
+        color: #1a1a;
+      }
+
+      /* 7. Child Selector (div > p — ">" combinator):
+         Matches ONLY <p> elements that are DIRECT children of a <div>
+         (does not match <p> nested deeper inside <section>, etc.). */
+      div > p {
+        background-color: #d34949;
+      }
+
+      /* 8. Adjacent Sibling Selector (h1 + p — "+" combinator):
+         Matches the ONE <p> that comes IMMEDIATELY after an <h1> (sharing the same parent). */
+      h1 + p {
+        font-weight: bold;
+      }
+
+      /* 9. General Sibling Selector (h2 ~ p — "~" combinator):
+         Matches ALL <p> elements that follow an <h2> (sharing the same parent),
+         even if other elements appear in between. */
+      h2 ~ p {
+        color: #d34949;
+      }
+
+      /* 10. Pseudo-Class Selector (a:hover):
+         Targets a special STATE of an element — here, when the mouse hovers over an <a> link. */
+      a:hover {
+        background-color: #14a7a5;
+        text-decoration: none;
+        color: antiquewhite;
+      }
+
+      /* 11. Pseudo-Element Selector (p::first-letter):
+         Targets a specific PART of an element — here, only the first letter of each <p>. */
+      p::first-letter {
+        font-weight: bold;
+        font-size: 30px;
+      }
+
+      /* 12. Grouping Selector (h1, h2, h3):
+         Comma-separated list applies the exact same rules to multiple selectors at once. */
+      h1,
+      h2,
+      h3 {
+        color: chartreuse;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Matched by #header (ID selector) -->
+    <header id="header">This is the header</header>
+
+    <!-- Matched by h1, h2, h3 (Grouping selector) -->
+    <h1>Main Heading</h1>
+
+    <!-- Matched by h1 + p (Adjacent sibling: directly follows h1) AND p (Type selector) -->
+    <p>
+      This paragraph is adjacent to h1 and demonstrates the adjacent sibling
+      selector.
+    </p>
+
+    <!-- Matched by p (Type selector) only, since it does not immediately follow h1 -->
+    <p>This is a regular paragraph showing the type selector.</p>
+
+    <!-- Matched by .highlight (Class selector) AND p (Type selector) -->
+    <p class="highlight">
+      This paragraph has a highlight class, demonstrating the class selector.
+    </p>
+
+    <!-- Matched by input[type="text"] (Attribute selector) -->
+    <input type="text" placeholder="Enter text here" />
+
+    <!-- Descendant Selector Demo: all <p> tags inside <article> (even inside nested <div>) match "article p" -->
+    <article>
+      <p>
+        This paragraph is inside an article, showing the descendant selector.
+      </p>
+      <p>
+        This paragraph is inside an article, showing the descendant selector.
+      </p>
+      <div>
+        <!-- Matches both "article p" (descendant) and "div > p" (direct child of div) -->
+        <p>
+          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Cum,
+          debitis.
+        </p>
+      </div>
+    </article>
+
+    <!-- Child Selector Demo: only direct <p> children of <div> match "div > p" -->
+    <div>
+      <p>I am a Child</p>
+      <p>I am a Child</p>
+      <section>
+        <!-- NOT a direct child of <div>, so "div > p" does NOT apply here -->
+        <p>I am a Descendant</p>
+      </section>
+      <p>I am a Child</p>
+    </div>
+
+    <!-- General Sibling Selector Demo: all <p> elements after <h2> with the same parent match "h2 ~ p" -->
+    <h2>Sub Heading</h2>
+    <p>
+      This is a sibling paragraph to h2, demonstrating the general sibling
+      selector.
+    </p>
+    <div>This is a sibling div to h2.</div>
+    <p>This is another sibling paragraph to h2.</p>
+
+    <!-- Pseudo-Class Demo: hover to trigger a:hover -->
+    <a href="#">Hover over me to see the pseudo-class selector in action</a>
+
+    <!-- Pseudo-Element Demo: first letter is styled by p::first-letter -->
+    <p>
+      This paragraph demonstrates pseudo-element selectors with a styled first
+      line and first letter.
+    </p>
+
+    <!-- Matched by h1, h2, h3 (Grouping selector) -->
+    <h3>Heading 3</h3>
+
+    <p>
+      The headings h1, h2, and h3 use the grouping selector for consistent font
+      family.
+    </p>
+  </body>
+</html>
