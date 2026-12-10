@@ -1,0 +1,18 @@
+/*
+  =========================================================
+  EXTERNAL STYLESHEET (style.css)
+  =========================================================
+  Anatomy of a CSS rule:
+    selector {
+      property: value;
+    }
+
+  This file is linked from index.html via:
+    <link rel="stylesheet" href="style.css" />
+*/
+
+/* Type (element) selector: targets all <p> elements on the page */
+p {
+  color: darkgoldenrod; /* Sets the text color */
+  font-weight: bold;    /* Makes the text bold */
+}
