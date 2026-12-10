@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+    <style>
+      /*
+        =========================================================
+        PAGE LAYOUT & CENTERING (FLEXBOX)
+        =========================================================
+      */
+      body {
+        /* Font stack: browser uses the first available font, falling back left to right */
+        font-family:
+          "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+          "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+        background-color: #1a1a1a; /* Dark background color */
+        margin: 0;                 /* Removes default browser body margin */
+        padding: 0;                /* Removes default browser body padding */
+        height: 100vh;             /* 100% of the viewport height so vertical centering works */
+
+        /* Flexbox: centers the .card both horizontally and vertically */
+        display: flex;
+        justify-content: center;   /* Centers along main axis (horizontal) */
+        align-items: center;       /* Centers along cross axis (vertical) */
+      }
+
+      /*
+        =========================================================
+        LOGIN CARD CONTAINER
+        =========================================================
+      */
+      .card {
+        background-color: #868585; /* Card surface color */
+        border-radius: 10px;       /* Rounds the corners of the card */
+        padding: 30px;             /* Inner spacing between card border and content */
+        width: 300px;              /* Fixed width for the login box */
+      }
+
+      /* Card heading */
+      h2 {
+        color: #1d4eff;
+        text-align: center;        /* Centers the "Login" heading text */
+        margin-bottom: 20px;       /* Space below the heading */
+      }
+
+      /*
+        =========================================================
+        FORM & INPUT CONTROLS
+        =========================================================
+      */
+      form {
+        /* Stacks form children (inputs & button) vertically */
+        display: flex;
+        flex-direction: column;
+      }
+
+      input {
+        margin-bottom: 20px;       /* Vertical gap between inputs */
+        padding: 10px;             /* Inner breathing room for typed text */
+        border-radius: 5px;        /* Slightly rounded input corners */
+        border: 1px solid black;   /* Solid border around each input */
+        background-color: #d3d3d3; /* Light gray input background */
+      }
+
+      /*
+        =========================================================
+        BUTTON & HOVER STATE
+        =========================================================
+      */
+      button {
+        background-color: #1951e0;
+        color: #fff;               /* White button text */
+        padding: 10px;
+        border-radius: 8px;
+      }
+
+      /* :hover pseudo-class applies when the user's cursor is over the button */
+      button:hover {
+        background-color: darkblue;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Centered card container -->
+    <div class="card">
+      <h2>Login</h2>
+      <!-- Vertical flex form containing email, password, and submit button -->
+      <form>
+        <input type="email" name="" id="" placeholder="Email" />
+        <input type="password" name="" id="" placeholder="Password" />
+        <button type="submit">Login</button>
+      </form>
+    </div>
+  </body>
+</html>
