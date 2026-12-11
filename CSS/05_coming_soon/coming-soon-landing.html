@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chai Landing Page</title>
+    <!-- External stylesheet controlling layout, colors, and transitions -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Full-viewport gradient container using Flexbox to center the card -->
+    <div class="container">
+      <!-- Centered white card -->
+      <div class="content">
+        <!-- Brand logo SVG; width/height prevent layout shift while loading -->
+        <img
+          src="tea-cup.svg"
+          class="logo"
+          alt="tea logo"
+          width="120"
+          height="120"
+        />
+        <h1>Coming Soon</h1>
+        <p>We're working hard to bring something amazing. Stay tuned!</p>
+
+        <!-- Email notification form with built-in HTML5 email & required validation -->
+        <form id="notify-form">
+          <input
+            type="email"
+            aria-label="Email address"
+            placeholder="Enter your email"
+            required
+          />
+          <button type="submit">Notify Me!</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>

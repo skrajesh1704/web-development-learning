@@ -1,0 +1,82 @@
+/*
+  =========================================================
+  COMING SOON LANDING PAGE STYLES (style.css)
+  =========================================================
+*/
+
+/* Reset default margin/padding and allow full-height centering */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  font-family: "Courier New", Courier, monospace;
+  height: 100%;
+}
+
+/* Full-screen gradient background with Flexbox centering */
+.container {
+  background: linear-gradient(135deg, #8a2be2, #4169e1);
+  display: flex;
+  justify-content: center; /* Centers .content horizontally */
+  align-items: center;     /* Centers .content vertically */
+  min-height: 100vh;       /* Ensures full viewport height even if content grows */
+  padding: 1rem;           /* Prevents card from touching edges on small screens */
+  box-sizing: border-box;
+}
+
+/* Frosted white card holding the logo, heading, and form */
+.content {
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.9);
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 350px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Logo image sizing: object-fit: contain keeps aspect ratio without cropping */
+.logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+p {
+  color: #666;
+  margin-bottom: 1rem;
+}
+
+/* Stack the email input and submit button vertically */
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Attribute selector targeting the email input */
+input[type="email"] {
+  padding: 0.5rem;
+  border-radius: 5px;
+  border: 1px solid #ccc; /* Fixed: removed invalid comma after 1px */
+  margin-bottom: 1rem;
+}
+
+button {
+  padding: 0.5rem;
+  background-color: #8a2be2;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out; /* Fixed: added "s" unit to 0.3s */
+}
+
+/* Smoothly shifts button background on hover */
+button:hover {
+  background-color: cornflowerblue;
+}
