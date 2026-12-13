@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BootStrap Basics</title>
+
+    <!--
+      Bootstrap 5.3.9 CSS via jsDelivr CDN.
+      - integrity: Subresource Integrity (SRI) hash verifies the file hasn't been tampered with.
+      - crossorigin="anonymous": enables CORS check required for SRI.
+    -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+      crossorigin="anonymous"
+    />
+
+    <!-- Custom CSS layered on top of Bootstrap to center the card on a dark page -->
+    <style>
+      body {
+        background-color: #1a1a1a;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="content">
+      <!-- Bootstrap Card component (.card) capped at 320px width -->
+      <section class="card" style="max-width: 320px">
+        <!-- .card-img-top rounds the top corners to match the card -->
+        <img
+          src="https://images.pexels.com/photos/19895773/pexels-photo-19895773.jpeg"
+          class="card-img-top"
+          alt="..."
+        />
+        <!-- .card-body adds standard card padding; .bg-dark sets a dark background -->
+        <div class="card-body bg-dark">
+          <!-- .card-title & .card-text format card typography; .text-white sets white text -->
+          <h4 class="card-title text-white">Card title</h4>
+          <p class="card-text text-white">
+            Some quick example text to build on the card title and make up the
+            bulk of the card’s content.
+          </p>
+          <!-- .btn .btn-primary styles the link as a primary Bootstrap button -->
+          <a href="#" class="btn btn-primary">Go somewhere</a>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
