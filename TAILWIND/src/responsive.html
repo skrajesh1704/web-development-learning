@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Design with Tailwind</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="input.css" />
+
+    <!--
+      =========================================================
+      TAILWIND RESPONSIVE BREAKPOINTS (MOBILE-FIRST)
+      Unprefixed classes apply to ALL screen sizes (starting from mobile).
+      Prefixed classes apply AT AND ABOVE that min-width:
+        - sm:  >= 640px   (large phones / small tablets)
+        - md:  >= 768px   (tablets)
+        - lg:  >= 1024px  (laptops)
+        - xl:  >= 1280px  (desktops)
+        - 2xl: >= 1536px  (wide monitors)
+      =========================================================
+    -->
+  </head>
+  <body class="bg-gray-900 text-white min-h-screen p-4 sm:p-6 md:p-10">
+    <main class="max-w-5xl mx-auto space-y-10">
+      <!-- =========================================================
+           1. LIVE BREAKPOINT INDICATOR & RESPONSIVE TYPOGRAPHY
+           ========================================================= -->
+      <header class="text-center space-y-3">
+        <!-- Font size scales up at sm:, md:, and lg: breakpoints -->
+        <h1 class="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-bold">
+          Learn about Responsive Design
+        </h1>
+        <p class="text-sm sm:text-base text-gray-400">
+          Resize your browser window to watch layouts, colors, and columns adapt.
+        </p>
+
+        <!-- Shows only the badge matching the current viewport width -->
+        <div class="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-indigo-600">
+          <span class="block sm:hidden">Active Breakpoint: Mobile (&lt; 640px)</span>
+          <span class="hidden sm:block md:hidden">Active Breakpoint: sm (&ge; 640px)</span>
+          <span class="hidden md:block lg:hidden">Active Breakpoint: md (&ge; 768px)</span>
+          <span class="hidden lg:block xl:hidden">Active Breakpoint: lg (&ge; 1024px)</span>
+          <span class="hidden xl:block">Active Breakpoint: xl+ (&ge; 1280px)</span>
+        </div>
+      </header>
+
+      <!-- =========================================================
+           2. RESPONSIVE COLORS & SPACING
+           Mobile: red | sm: amber | md: emerald | lg: sky
+           ========================================================= -->
+      <section class="space-y-2">
+        <h2 class="text-lg sm:text-xl font-semibold">
+          1. Responsive Background &amp; Padding
+        </h2>
+        <div
+          class="p-4 sm:p-6 md:p-8 rounded-xl text-center font-medium transition-colors bg-rose-600 sm:bg-amber-600 md:bg-emerald-600 lg:bg-sky-600"
+        >
+          This box changes background color and padding at each breakpoint.
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. RESPONSIVE FLEXBOX (flex-col -> md:flex-row)
+           Stacks vertically on mobile; switches to a horizontal row at md:
+           ========================================================= -->
+      <section class="space-y-2">
+        <h2 class="text-lg sm:text-xl font-semibold">
+          2. Responsive Flexbox (Stack on Mobile, Row on Tablet+)
+        </h2>
+        <div class="flex flex-col md:flex-row gap-4">
+          <div class="flex-1 bg-gray-800 border border-gray-700 p-4 rounded-lg">
+            Flex Item 1
+          </div>
+          <div class="flex-1 bg-gray-800 border border-gray-700 p-4 rounded-lg">
+            Flex Item 2
+          </div>
+          <div class="flex-1 bg-gray-800 border border-gray-700 p-4 rounded-lg">
+            Flex Item 3
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. RESPONSIVE GRID (1 col -> 2 cols on sm -> 4 cols on lg)
+           ========================================================= -->
+      <section class="space-y-2">
+        <h2 class="text-lg sm:text-xl font-semibold">
+          3. Responsive Grid Columns
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-indigo-700 p-4 rounded-lg text-center">Card 1</div>
+          <div class="bg-indigo-700 p-4 rounded-lg text-center">Card 2</div>
+          <div class="bg-indigo-700 p-4 rounded-lg text-center">Card 3</div>
+          <div class="bg-indigo-700 p-4 rounded-lg text-center">Card 4</div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. SHOW / HIDE BY SCREEN SIZE
+           ========================================================= -->
+      <section class="space-y-2">
+        <h2 class="text-lg sm:text-xl font-semibold">
+          4. Conditional Visibility (hidden / block)
+        </h2>
+        <!-- Visible only below md (< 768px) -->
+        <div class="block md:hidden bg-purple-700 p-4 rounded-lg">
+          Mobile View: Compact banner shown only on small screens.
+        </div>
+        <!-- Hidden on mobile, visible at md (>= 768px) and up -->
+        <div class="hidden md:block bg-teal-700 p-4 rounded-lg">
+          Desktop / Tablet View: Extended banner shown at &ge; 768px.
+        </div>
+      </section>
+
+      <!-- =========================================================
+           6. RESPONSIVE MEDIA CARD (flex-col -> md:flex-row)
+           ========================================================= -->
+      <section class="space-y-2">
+        <h2 class="text-lg sm:text-xl font-semibold">
+          5. Responsive Media Card
+        </h2>
+        <article
+          class="bg-gray-800 border border-gray-700 rounded-xl overflow-hidden flex flex-col md:flex-row"
+        >
+          <!-- Full width on mobile, fixed 192px (w-48) sidebar on md+ -->
+          <div
+            class="h-36 md:h-auto w-full md:w-48 bg-gradient-to-br from-sky-500 to-indigo-600 flex items-center justify-center font-bold text-lg shrink-0"
+          >
+            Thumbnail
+          </div>
+          <div class="p-5 space-y-2">
+            <span class="text-xs uppercase tracking-wider text-sky-400 font-semibold">
+              Tailwind Pattern
+            </span>
+            <h3 class="text-xl font-bold">Mobile-First Card Layout</h3>
+            <p class="text-gray-300 text-sm sm:text-base">
+              On narrow screens the thumbnail sits above the text; at
+              <code>md:</code> (768px+) they align side-by-side automatically.
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>
