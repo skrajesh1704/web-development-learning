@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind CSS Masterclass</title>
+
+    <!-- Tailwind v4 Browser Runtime: compiles utility classes directly in the browser -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="input.css" />
+
+    <!--
+      Tailwind v4 @theme directive lets you define custom design tokens
+      (colors, fonts, spacing) that automatically generate utility classes
+      like bg-brand, text-brand, etc.
+    -->
+    <style type="text/tailwindcss">
+      @theme {
+        --color-brand: #6366f1;
+        --color-brand-dark: #4338ca;
+      }
+    </style>
+  </head>
+
+  <body class="bg-slate-950 text-slate-100 antialiased min-h-screen">
+    <!-- =========================================================
+         STICKY NAVIGATION BAR (backdrop-blur + sticky positioning)
+         ========================================================= -->
+    <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+      <nav class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+        <span class="text-lg font-bold bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+          Tailwind Masterclass
+        </span>
+        <ul class="flex flex-wrap gap-3 text-xs sm:text-sm text-slate-300">
+          <li><a href="#typography" class="hover:text-sky-400 transition">Typography</a></li>
+          <li><a href="#colors" class="hover:text-sky-400 transition">Colors</a></li>
+          <li><a href="#spacing" class="hover:text-sky-400 transition">Spacing</a></li>
+          <li><a href="#flexbox" class="hover:text-sky-400 transition">Flexbox</a></li>
+          <li><a href="#grid" class="hover:text-sky-400 transition">Grid</a></li>
+          <li><a href="#states" class="hover:text-sky-400 transition">States</a></li>
+          <li><a href="#positioning" class="hover:text-sky-400 transition">Positioning</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-10 space-y-14">
+      <!-- Hero Intro -->
+      <section class="text-center space-y-3">
+        <span class="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+          Utility-First CSS Reference
+        </span>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+          Tailwind CSS Masterclass
+        </h1>
+        <p class="text-slate-400 max-w-2xl mx-auto text-sm sm:text-base">
+          Interactive visual examples covering typography, colors, spacing,
+          Flexbox, Grid, state variants (<code>hover:</code>, <code>group-hover:</code>,
+          <code>peer-checked:</code>), positioning, and Tailwind v4 tokens.
+        </p>
+      </section>
+
+      <!-- =========================================================
+           1. TYPOGRAPHY UTILITIES
+           text-{size}, font-{weight}, tracking-{spacing}, leading-{height}
+           ========================================================= -->
+      <section id="typography" class="space-y-4">
+        <h2 class="text-2xl font-bold border-b border-slate-800 pb-2">
+          1. Typography
+        </h2>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-3">
+          <p class="text-xs text-slate-400">text-xs — Small caption or metadata</p>
+          <p class="text-base font-normal">text-base font-normal — Standard body copy</p>
+          <p class="text-xl font-semibold tracking-wide text-sky-400">
+            text-xl font-semibold tracking-wide — Subheading
+          </p>
+          <p class="text-3xl font-extrabold italic underline decoration-indigo-500">
+            text-3xl font-extrabold — Display headline
+          </p>
+          <!-- truncate clips overflowing single-line text with an ellipsis (...) -->
+          <p class="max-w-md truncate text-sm text-amber-300 bg-slate-800 px-3 py-2 rounded">
+            truncate: This very long sentence will automatically clip with an ellipsis when it exceeds max-w-md.
+          </p>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           2. COLORS, OPACITY & GRADIENTS
+           bg-{color}-{shade}/{opacity}, bg-gradient-to-r, bg-clip-text
+           ========================================================= -->
+      <section id="colors" class="space-y-4">
+        <h2 class="text-2xl font-bold border-b border-slate-800 pb-2">
+          2. Colors, Opacity &amp; Gradients
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <!-- Custom @theme token defined in <style type="text/tailwindcss"> -->
+          <div class="bg-brand p-5 rounded-xl font-semibold text-center shadow-lg">
+            Custom @theme Token (<code>bg-brand</code>)
+          </div>
+          <!-- Opacity modifier (/20 = 20% opacity) -->
+          <div class="bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 p-5 rounded-xl font-semibold text-center">
+            Alpha Opacity (<code>bg-emerald-500/20</code>)
+          </div>
+          <!-- Linear gradient background -->
+          <div class="bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 p-5 rounded-xl font-semibold text-center">
+            3-Stop Gradient (<code>from-via-to</code>)
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           3. SPACING, BORDERS, SHADOWS & ARBITRARY VALUES
+           Tailwind uses a 0.25rem (4px) scale: p-4 = 1rem (16px)
+           ========================================================= -->
+      <section id="spacing" class="space-y-4">
+        <h2 class="text-2xl font-bold border-b border-slate-800 pb-2">
+          3. Spacing, Borders &amp; Arbitrary Values
+        </h2>
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-6 flex flex-wrap gap-6 items-center">
+          <div class="p-6 bg-slate-800 border-2 border-dashed border-sky-400 rounded-lg">
+            <code>p-6 border-2 border-dashed rounded-lg</code>
+          </div>
+          <div class="px-6 py-3 bg-slate-800 rounded-full ring-2 ring-indigo-500 ring-offset-2 ring-offset-slate-900">
+            <code>rounded-full ring-2 ring-offset-2</code>
+          </div>
+          <!-- Square brackets [value] let you use any one-off custom CSS value -->
+          <div class="w-[220px] p-4 bg-[#1e293b] border border-amber-400/50 rounded-[18px] text-amber-200 text-sm text-center">
+            Arbitrary values: <code>w-[220px] rounded-[18px]</code>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
