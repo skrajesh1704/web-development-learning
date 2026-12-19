@@ -10,6 +10,16 @@
     that compiles JS directly into fast machine code using JIT (Just-In-Time).
   - Runtime: Browsers provide DOM/Web APIs; Node.js provides file/network APIs.
   =========================================================
+
+  V8 EXECUTION PIPELINE DIAGRAM:
+  +-----------+    +--------+    +----------+    +--------------+    +--------------+
+  | JS Source | -> | Parser | -> | Bytecode | -> | JIT Compiler | -> | Machine Code |
+  +-----------+    +--------+    +----------+    +--------------+    +--------------+
+                        |             |                                     |
+                      (AST)      (Ignition)                                 v
+                                      ^                             +----------------+
+                                      |______(Deoptimize if needed)_| Code Execution |
+                                                                    +----------------+
 */
 
 // Prints a message to the browser DevTools console or terminal (Node.js)
