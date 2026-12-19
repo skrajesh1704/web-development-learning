@@ -20,6 +20,9 @@
                                       ^                             +----------------+
                                       |______(Deoptimize if needed)_| Code Execution |
                                                                     +----------------+
+
+  - Parser: Reads JS source and builds an AST (Abstract Syntax Tree); checks syntax.
+  - Bytecode: V8's Ignition interpreter turns the AST into compact bytecode for fast startup.
 */
 
 // Prints a message to the browser DevTools console or terminal (Node.js)
