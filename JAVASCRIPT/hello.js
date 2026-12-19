@@ -23,6 +23,9 @@
 
   - Parser: Reads JS source and builds an AST (Abstract Syntax Tree); checks syntax.
   - Bytecode: V8's Ignition interpreter turns the AST into compact bytecode for fast startup.
+  - JIT Compiler (TurboFan): Watches "hot" (frequently run) code and optimizes it on the fly.
+  - Machine Code: Low-level binary instructions optimized directly for your CPU.
+  - Code Execution: CPU runs the machine code (if assumptions break, V8 deoptimizes back to bytecode).
 */
 
 // Prints a message to the browser DevTools console or terminal (Node.js)
