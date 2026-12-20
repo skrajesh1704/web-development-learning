@@ -11,12 +11,12 @@ let totalScore = score + bonus;
 console.log("Total Score (102 + 25):", totalScore);
 
 // Basic Arithmetic Operators
-let addition = 4 + 5;        // Addition: 9
-let subtraction = 9 - 3;     // Subtraction: 6
-let multiplication = 3 * 5;  // Multiplication: 15
-let division = 8 / 2;        // Division: 4
-let remainder = 9 % 2;       // Modulus (remainder after division): 1
-let exponent = 2 ** 3;       // Exponentiation (2 raised to power 3): 8
+let addition = 4 + 5; // Addition: 9
+let subtraction = 9 - 3; // Subtraction: 6
+let multiplication = 3 * 5; // Multiplication: 15
+let division = 8 / 2; // Division: 4
+let remainder = 9 % 2; // Modulus (remainder after division): 1
+let exponent = 2 ** 3; // Exponentiation (2 raised to power 3): 8
 
 console.log("Addition (4 + 5):", addition);
 console.log("Subtraction (9 - 3):", subtraction);
@@ -34,3 +34,14 @@ console.log("myScore after myScore++:", myScore);
 let credits = 56;
 credits--;
 console.log("credits after credits--:", credits);
+
+// Comparison Operation
+
+let num1 = 3;
+let num2 = 3;
+let num3 = 6;
+
+console.log(num1 == num2);
+console.log(num1 != num3);
+console.log(num1 > num3);
+console.log(num1 < num3);
