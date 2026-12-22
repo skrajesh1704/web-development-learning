@@ -43,3 +43,33 @@ function greet(name) {
   return `Hello, ${name}!`;
 }
 console.log("Function call:", greet("RJ"), "| typeof:", typeof greet);
+
+/*
+  =========================================================
+  PART B: TYPE CONVERSION (IMPLICIT COERCION VS EXPLICIT)
+  =========================================================
+*/
+
+// 1. Implicit Type Coercion (JS converts types automatically)
+console.log('"1" + 1:', "1" + 1);     // "11" (+ with a string concatenates)
+console.log('"5" - 2:', "5" - 2);     // 3    (- converts string to number)
+console.log("true + 1:", true + 1);   // 2    (true -> 1, false -> 0)
+
+// 2. Explicit Type Conversion (recommended for clarity)
+let isValue = "2abc";
+console.log("Number('2abc'):", Number(isValue));                 // NaN
+console.log("typeof NaN:", typeof Number(isValue));              // "number"
+console.log("Number.isNaN(Number('2abc')):", Number.isNaN(Number(isValue))); // true
+
+console.log("Number('42'):", Number("42"));       // 42
+console.log("parseInt('42px'):", parseInt("42px", 10)); // 42
+console.log("String(123):", String(123));         // "123"
+
+// Boolean conversion & Truthy / Falsy values
+// Falsy values in JS: false, 0, -0, 0n, "", null, undefined, NaN
+console.log("Boolean(1):", Boolean(1));           // true
+console.log("Boolean(0):", Boolean(0));           // false
+console.log("Boolean(''):", Boolean(""));         // false
+console.log("Boolean('hello'):", Boolean("hello")); // true
+console.log("Number(null):", Number(null));       // 0
+console.log("Number(undefined):", Number(undefined)); // NaN
