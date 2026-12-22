@@ -17,7 +17,7 @@ const user = {
 
 // Dot notation and bracket notation
 user.firstName = "Mr. R"; // Allowed even with const (mutating property)
-user.lastName = "Dev";    // Adding a new property
+user.lastName = "Dev"; // Adding a new property
 console.log("Object:", user, "| typeof:", typeof user);
 
 // Built-in object example (Date)
@@ -26,17 +26,24 @@ console.log("Today's date:", today.toDateString(), "| typeof:", typeof today);
 
 // 2. ARRAYS (ordered list of values; typeof array === "object")
 const heroes = ["Spider-Man", "Iron Man", true, 42];
-console.log("First hero:", heroes[0], "| Array.isArray:", Array.isArray(heroes));
+console.log(
+  "First hero:",
+  heroes[0],
+  "| Array.isArray:",
+  Array.isArray(heroes),
+);
 
 // 3. REFERENCE BEHAVIOR (copying shares the same memory reference)
 const objA = { score: 10 };
 const objB = objA; // Copies the reference, NOT a new object!
-objB.score = 99;   // Modifies objA too!
+objB.score = 99; // Modifies objA too!
 console.log("objA.score:", objA.score, "| objB.score:", objB.score); // 99 | 99
 
 // Comparing objects checks reference equality, not content equality
-console.log("{ a: 1 } === { a: 1 }:", { a: 1 } === { a: 1 }); // false
-console.log("objA === objB:", objA === objB);                 // true
+const obj1 = { a: 1 };
+const obj2 = { a: 1 };
+console.log("obj1 === obj2:", obj1 === obj2); // false (different references)
+console.log("objA === objB:", objA === objB); // true (same reference)
 
 // 4. FUNCTIONS (callable objects)
 function greet(name) {
@@ -51,25 +58,25 @@ console.log("Function call:", greet("RJ"), "| typeof:", typeof greet);
 */
 
 // 1. Implicit Type Coercion (JS converts types automatically)
-console.log('"1" + 1:', "1" + 1);     // "11" (+ with a string concatenates)
-console.log('"5" - 2:', "5" - 2);     // 3    (- converts string to number)
-console.log("true + 1:", true + 1);   // 2    (true -> 1, false -> 0)
+console.log('"1" + 1:', "1" + 1); // "11" (+ with a string concatenates)
+console.log('"5" - 2:', "5" - 2); // 3    (- converts string to number)
+console.log("true + 1:", true + 1); // 2    (true -> 1, false -> 0)
 
 // 2. Explicit Type Conversion (recommended for clarity)
 let isValue = "2abc";
-console.log("Number('2abc'):", Number(isValue));                 // NaN
-console.log("typeof NaN:", typeof Number(isValue));              // "number"
+console.log("Number('2abc'):", Number(isValue)); // NaN
+console.log("typeof NaN:", typeof Number(isValue)); // "number"
 console.log("Number.isNaN(Number('2abc')):", Number.isNaN(Number(isValue))); // true
 
-console.log("Number('42'):", Number("42"));       // 42
+console.log("Number('42'):", Number("42")); // 42
 console.log("parseInt('42px'):", parseInt("42px", 10)); // 42
-console.log("String(123):", String(123));         // "123"
+console.log("String(123):", String(123)); // "123"
 
 // Boolean conversion & Truthy / Falsy values
 // Falsy values in JS: false, 0, -0, 0n, "", null, undefined, NaN
-console.log("Boolean(1):", Boolean(1));           // true
-console.log("Boolean(0):", Boolean(0));           // false
-console.log("Boolean(''):", Boolean(""));         // false
+console.log("Boolean(1):", Boolean(1)); // true
+console.log("Boolean(0):", Boolean(0)); // false
+console.log("Boolean(''):", Boolean("")); // false
 console.log("Boolean('hello'):", Boolean("hello")); // true
-console.log("Number(null):", Number(null));       // 0
+console.log("Number(null):", Number(null)); // 0
 console.log("Number(undefined):", Number(undefined)); // NaN
