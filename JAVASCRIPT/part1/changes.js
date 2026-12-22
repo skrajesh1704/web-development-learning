@@ -20,3 +20,15 @@ try {
 }
 
 console.log("const userName remains:", userName);
+
+// 3. "const" with Objects & Arrays:
+//    The binding is constant, NOT the contents inside!
+//    You CAN mutate properties/elements, but CANNOT reassign the variable.
+const player = { name: "Alex", level: 1 };
+player.level = 2; // Allowed: modifying a property on the same object
+console.log("Mutated const object:", player);
+
+const scores = [10, 20];
+scores.push(30); // Allowed: modifying the array in place
+console.log("Mutated const array:", scores);
+// scores = [99]; // Not allowed -> TypeError: Assignment to constant variable
