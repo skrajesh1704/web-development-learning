@@ -51,3 +51,12 @@ let pendingScore; // undefined (allowed)
 pendingScore = 50;
 console.log("Delayed let assignment:", pendingScore);
 // const mustHaveValue; // SyntaxError: Missing initializer in const declaration
+
+/*
+  =========================================================
+  BEST PRACTICES:
+  - Use "const" by default so variables aren't accidentally reassigned.
+  - Use "let" only when you know the value needs to change (e.g. counters, loops).
+  - Avoid "var" in modern JavaScript to prevent scope bugs.
+  =========================================================
+*/
