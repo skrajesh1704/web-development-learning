@@ -44,3 +44,23 @@ console.log("firstname (undefined):", firstname, "| typeof:", typeof firstname);
 console.log("lastname (null):", lastname, "| typeof:", typeof lastname);          // "object" (legacy JS bug)
 console.log("null == undefined:", null == undefined);   // true
 console.log("null === undefined:", null === undefined); // false
+
+// 4. STRING (text in "", '', or `` template literals)
+let myString = "hello";
+let myStringOne = "Hola";
+let username = "RJ";
+
+let oldGreet = myString + " " + username;       // String concatenation
+let greetMessage = `Hello ${username}!`;        // Template literal (interpolation)
+let demoOne = `Value is ${2 * 2}`;              // Evaluates expressions inside ${}
+console.log("oldGreet:", oldGreet);
+console.log("greetMessage:", greetMessage, "|", demoOne);
+
+// 5. SYMBOL (always unique, even with the same description)
+let sm1 = Symbol("rj");
+let sm2 = Symbol("rj");
+console.log("sm1 === sm2:", sm1 === sm2, "| typeof:", typeof sm1); // false, "symbol"
+
+// 6. BIGINT (arbitrary-precision integers ending with 'n')
+let bigIntValue = 900719925474099199n;
+console.log("BigInt:", bigIntValue, "| typeof:", typeof bigIntValue);
