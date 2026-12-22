@@ -64,3 +64,16 @@ console.log("sm1 === sm2:", sm1 === sm2, "| typeof:", typeof sm1); // false, "sy
 // 6. BIGINT (arbitrary-precision integers ending with 'n')
 let bigIntValue = 900719925474099199n;
 console.log("BigInt:", bigIntValue, "| typeof:", typeof bigIntValue);
+
+// 7. IMMUTABILITY & COPY BY VALUE
+// Primitives are copied by value: changing the copy never affects the original.
+let originalScore = 50;
+let copiedScore = originalScore;
+copiedScore = 99;
+console.log("originalScore:", originalScore, "| copiedScore:", copiedScore); // 50 | 99
+
+// String characters cannot be mutated in place; methods return a brand new string.
+let word = "hello";
+word[0] = "H"; // Silently ignored (or TypeError in strict mode)
+let upperWord = word.toUpperCase();
+console.log("word (unchanged):", word, "| upperWord (new string):", upperWord);
