@@ -32,3 +32,22 @@ const scores = [10, 20];
 scores.push(30); // Allowed: modifying the array in place
 console.log("Mutated const array:", scores);
 // scores = [99]; // Not allowed -> TypeError: Assignment to constant variable
+
+// 4. Block Scope: let & const stay inside { ... }, whereas var leaks out!
+if (true) {
+  let blockLet = "inside block";
+  const blockConst = "also inside block";
+  var leakedVar = "leaked outside if-block";
+  console.log("Inside block:", blockLet, "|", blockConst);
+}
+
+// blockLet and blockConst are NOT accessible here (ReferenceError)
+// var IS accessible outside the if-block (function-scoped):
+console.log("Outside block (var):", leakedVar);
+
+// 5. Declaration vs Initialization:
+//    "let" can be declared without a value; "const" MUST be initialized immediately.
+let pendingScore; // undefined (allowed)
+pendingScore = 50;
+console.log("Delayed let assignment:", pendingScore);
+// const mustHaveValue; // SyntaxError: Missing initializer in const declaration
