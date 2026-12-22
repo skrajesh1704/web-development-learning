@@ -27,3 +27,20 @@ console.log("balance === anotherBalance:", balance === anotherBalance); // false
 let notANumber = Number("abc"); // NaN
 let huge = 1 / 0;               // Infinity
 console.log("NaN:", notANumber, "| Infinity:", huge);
+
+// 2. BOOLEAN (true / false)
+let isActive = true;
+let isReallyActive = new Boolean(true); // Wrapper object — avoid!
+console.log("Boolean:", isActive, "| typeof:", typeof isActive);
+console.log("Wrapper Boolean typeof:", typeof isReallyActive);
+
+// 3. NULL & UNDEFINED
+// - undefined: declared but not yet assigned a value
+// - null: intentional absence of value ("empty on purpose")
+let firstname;
+let lastname = null;
+
+console.log("firstname (undefined):", firstname, "| typeof:", typeof firstname); // "undefined"
+console.log("lastname (null):", lastname, "| typeof:", typeof lastname);          // "object" (legacy JS bug)
+console.log("null == undefined:", null == undefined);   // true
+console.log("null === undefined:", null === undefined); // false
