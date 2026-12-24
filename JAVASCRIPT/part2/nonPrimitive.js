@@ -92,3 +92,15 @@ console.log("Shallow copy affected original:", originalProfile.social.twitter);
 const deepCopy = structuredClone(originalProfile);
 deepCopy.social.twitter = "@deep_only";
 console.log("Deep copy original:", originalProfile.social.twitter, "| deepCopy:", deepCopy.social.twitter);
+
+// 4. OBJECT INSPECTION & JSON CONVERSION
+const settings = { theme: "dark", fontSize: 16 };
+console.log("Object.keys:", Object.keys(settings));       // ["theme", "fontSize"]
+console.log("Object.values:", Object.values(settings));   // ["dark", 16]
+console.log("Object.entries:", Object.entries(settings)); // [["theme", "dark"], ["fontSize", 16]]
+
+// Converting Objects <-> JSON strings (common for APIs and localStorage)
+const jsonStr = JSON.stringify(settings);
+const parsedObj = JSON.parse(jsonStr);
+console.log("JSON string:", jsonStr, "| typeof:", typeof jsonStr);
+console.log("Parsed object:", parsedObj, "| typeof:", typeof parsedObj);
