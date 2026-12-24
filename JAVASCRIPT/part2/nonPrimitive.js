@@ -80,3 +80,15 @@ console.log("Boolean(''):", Boolean("")); // false
 console.log("Boolean('hello'):", Boolean("hello")); // true
 console.log("Number(null):", Number(null)); // 0
 console.log("Number(undefined):", Number(undefined)); // NaN
+
+// 3. SHALLOW COPY VS DEEP COPY
+// Spread ({ ...obj }) copies top-level properties, but nested objects still share references!
+const originalProfile = { name: "RJ", social: { twitter: "@rj" } };
+const shallowCopy = { ...originalProfile };
+shallowCopy.social.twitter = "@rj_dev"; // Also mutates originalProfile.social!
+console.log("Shallow copy affected original:", originalProfile.social.twitter);
+
+// structuredClone() creates a true deep copy with independent nested objects
+const deepCopy = structuredClone(originalProfile);
+deepCopy.social.twitter = "@deep_only";
+console.log("Deep copy original:", originalProfile.social.twitter, "| deepCopy:", deepCopy.social.twitter);
