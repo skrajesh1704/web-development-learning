@@ -77,3 +77,14 @@ let word = "hello";
 word[0] = "H"; // Silently ignored (or TypeError in strict mode)
 let upperWord = word.toUpperCase();
 console.log("word (unchanged):", word, "| upperWord (new string):", upperWord);
+
+// 8. NUMBER PRECISION & NULLISH COALESCING (??)
+// Floating-point math can have tiny rounding errors (IEEE 754)
+console.log("0.1 + 0.2:", 0.1 + 0.2);
+console.log("(0.1 + 0.2).toFixed(2):", (0.1 + 0.2).toFixed(2));
+console.log("Number.isInteger(42):", Number.isInteger(42));
+
+// Nullish coalescing (??) falls back ONLY for null or undefined (keeps 0 and "")
+let count = 0;
+console.log("count || 10:", count || 10); // 10 (0 is falsy)
+console.log("count ?? 10:", count ?? 10); // 0  (0 is not null/undefined)
