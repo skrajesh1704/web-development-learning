@@ -88,3 +88,13 @@ console.log("Number.isInteger(42):", Number.isInteger(42));
 let count = 0;
 console.log("count || 10:", count || 10); // 10 (0 is falsy)
 console.log("count ?? 10:", count ?? 10); // 0  (0 is not null/undefined)
+
+// 9. GLOBAL SYMBOL REGISTRY & AUTO-BOXING
+// Symbol.for(key) reuses the same symbol from the global registry
+const globalSymA = Symbol.for("app.token");
+const globalSymB = Symbol.for("app.token");
+console.log("globalSymA === globalSymB:", globalSymA === globalSymB); // true
+
+// Auto-boxing: JS temporarily wraps a primitive to run methods like .trim() / .toFixed()
+const rawTitle = "  javascript  ";
+console.log("Trimmed string:", rawTitle.trim(), "| length:", rawTitle.trim().length);
