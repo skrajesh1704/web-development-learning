@@ -43,3 +43,11 @@ console.countReset("click");
 // Logs an error message ONLY if the first argument is false
 console.assert(2 + 2 === 4, "Math is broken!");
 console.assert(2 + 2 === 5, "Assertion failed: 2 + 2 is not 5");
+
+// Template literals for clean multi-line or interpolated output
+const framework = "Node.js";
+console.log(`Running in ${framework} (2 + 3 = ${2 + 3})`);
+
+// Pretty-printing a nested object with 2-space indentation using JSON.stringify
+const config = { env: "dev", ports: [3000, 8080], debug: true };
+console.log("Pretty JSON:\n" + JSON.stringify(config, null, 2));
