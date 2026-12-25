@@ -33,3 +33,18 @@ console.log("num1 after %= 4:", num1); // 2
 // Exponentiation assignment (**=): num1 = num1 ** 3
 num1 **= 3;
 console.log("num1 after **= 3:", num1); // 8
+
+// Logical Nullish Assignment (??=): assigns ONLY if variable is null or undefined
+let nickname = null;
+nickname ??= "Anonymous";
+console.log("nickname after ??=:", nickname); // "Anonymous"
+
+// Logical OR Assignment (||=): assigns if variable is falsy (e.g. "", 0, false)
+let theme = "";
+theme ||= "dark";
+console.log("theme after ||=:", theme); // "dark"
+
+// Destructuring Assignment: unpacks values from arrays or objects into variables
+const [first, second] = [100, 200];
+const { role } = { role: "Admin", active: true };
+console.log("Destructured:", first, second, "| role:", role);
