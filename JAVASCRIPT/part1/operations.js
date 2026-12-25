@@ -45,3 +45,14 @@ console.log(num1 == num2);
 console.log(num1 != num3);
 console.log(num1 > num3);
 console.log(num1 < num3);
+
+// Strict equality (=== / !==) checks BOTH value and type (always prefer over ==)
+console.log("'3' == 3:", "3" == 3);     // true  (loose: coerces string to number)
+console.log("'3' === 3:", "3" === 3);   // false (strict: string !== number)
+console.log("'3' !== 3:", "3" !== 3);   // true
+console.log("num1 >= num2:", num1 >= num2); // true
+
+// Prefix (++x) increments BEFORE returning; Postfix (x++) returns BEFORE incrementing
+let counter = 5;
+console.log("Postfix counter++:", counter++); // prints 5, counter becomes 6
+console.log("Prefix ++counter:", ++counter);  // counter becomes 7, prints 7
