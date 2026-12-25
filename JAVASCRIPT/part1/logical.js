@@ -27,3 +27,14 @@ let needsPayment = !isPaid; // !false -> true
 
 console.log("!isLoggedIn (isGuest):", isGuest);
 console.log("!isPaid (needsPayment):", needsPayment);
+
+// 4. Short-Circuiting (&& and || return the actual deciding value, not just true/false)
+let defaultUsername = "" || "GuestUser"; // || returns first truthy value -> "GuestUser"
+let welcomeMsg = isLoggedIn && "Welcome back!"; // && returns last value if all truthy
+console.log("Short-circuit ||:", defaultUsername);
+console.log("Short-circuit &&:", welcomeMsg);
+
+// 5. Nullish Coalescing (??): falls back ONLY on null or undefined (keeps 0 or "")
+let itemsInCart = 0;
+console.log("itemsInCart || 5:", itemsInCart || 5); // 5 (0 is falsy)
+console.log("itemsInCart ?? 5:", itemsInCart ?? 5); // 0 (0 is not null/undefined)
