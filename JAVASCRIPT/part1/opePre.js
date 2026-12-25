@@ -22,3 +22,13 @@ let differentOrder = 2 * (3 + 2) - 1; // (3 + 2) runs first -> 2 * 5 - 1 -> 9
 
 console.log("Best practice with ():", clearScore);
 console.log("Changed grouping 2 * (3 + 2) - 1:", differentOrder);
+
+// Logical AND (&&) has higher precedence than Logical OR (||)
+// Evaluated as: true || (false && false) -> true || false -> true
+let logicResult = true || (false && false);
+console.log("true || (false && false):", logicResult);
+
+// Ternary operator (? :) has very low precedence — wrap conditions in () when needed
+let points = 85;
+let badge = points >= 80 ? "Gold" : "Silver";
+console.log("Badge:", badge);
