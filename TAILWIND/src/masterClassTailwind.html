@@ -354,6 +354,38 @@
           </span>
         </div>
       </section>
+
+      <!-- =========================================================
+           8. DIVIDERS, LISTS & ASPECT RATIO
+           divide-y divides children automatically; aspect-video keeps 16:9
+           ========================================================= -->
+      <section id="utilities" class="space-y-4">
+        <h2 class="text-2xl font-bold border-b border-slate-800 pb-2">
+          8. Dividers &amp; Aspect Ratio
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- divide-y adds borders only BETWEEN list items -->
+          <ul class="bg-slate-900 border border-slate-800 rounded-xl divide-y divide-slate-800">
+            <li class="p-4 flex justify-between text-sm">
+              <span><code>divide-y</code> Item 1</span>
+              <span class="text-emerald-400">Done</span>
+            </li>
+            <li class="p-4 flex justify-between text-sm">
+              <span><code>divide-y</code> Item 2</span>
+              <span class="text-sky-400">In Progress</span>
+            </li>
+            <li class="p-4 flex justify-between text-sm">
+              <span><code>divide-y</code> Item 3</span>
+              <span class="text-slate-400">Planned</span>
+            </li>
+          </ul>
+
+          <!-- aspect-video enforces a 16:9 box regardless of width -->
+          <div class="aspect-video bg-gradient-to-br from-indigo-600/30 to-sky-500/20 border border-indigo-500/30 rounded-xl flex items-center justify-center text-sm font-medium text-indigo-200">
+            <code>aspect-video</code> (16:9 Responsive Container)
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer
