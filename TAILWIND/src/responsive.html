@@ -155,6 +155,31 @@
           </div>
         </article>
       </section>
+
+      <!-- =========================================================
+           6. RESPONSIVE NAVBAR PATTERN (hidden sm:flex / sm:hidden)
+           ========================================================= -->
+      <section class="space-y-2">
+        <h2 class="text-lg sm:text-xl font-semibold">
+          6. Responsive Navbar Pattern
+        </h2>
+        <nav class="bg-gray-800 border border-gray-700 rounded-xl px-5 py-3 flex items-center justify-between">
+          <span class="font-bold text-sky-400">Brand</span>
+          <!-- Desktop links hidden on mobile (< 640px), shown as flex row at sm+ -->
+          <ul class="hidden sm:flex gap-6 text-sm text-gray-300">
+            <li><a href="#" class="hover:text-white">Home</a></li>
+            <li><a href="#" class="hover:text-white">Projects</a></li>
+            <li><a href="#" class="hover:text-white">Contact</a></li>
+          </ul>
+          <!-- Mobile menu button shown only below sm (< 640px) -->
+          <button
+            type="button"
+            class="sm:hidden px-3 py-1 text-sm bg-gray-700 rounded-md"
+          >
+            Menu
+          </button>
+        </nav>
+      </section>
     </main>
   </body>
 </html>
