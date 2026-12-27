@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind CDN — Navbar &amp; Hero</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="min-h-screen bg-slate-950 text-white">
+    <!-- Sticky Blurred Navbar -->
+    <header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur border-b border-slate-800">
+      <nav class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="index.html" class="text-lg font-bold text-sky-400">DevStudio</a>
+        <ul class="hidden sm:flex items-center gap-6 text-sm text-slate-300">
+          <li><a href="index.html" class="hover:text-white transition">Home</a></li>
+          <li><a href="cards.html" class="hover:text-white transition">Cards</a></li>
+          <li><a href="pricing.html" class="hover:text-white transition">Pricing</a></li>
+        </ul>
+        <a
+          href="pricing.html"
+          class="px-4 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-semibold transition"
+        >
+          Get Started
+        </a>
+      </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="max-w-3xl mx-auto px-4 py-24 text-center space-y-6">
+      <span class="inline-block text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+        CDN Starter
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">
+        Build Clean Interfaces with
+        <span class="bg-gradient-to-r from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+          Tailwind CSS
+        </span>
+      </h1>
+      <p class="text-slate-400 text-base sm:text-lg max-w-xl mx-auto">
+        Combine sticky navigation, backdrop blur, gradient text, and responsive spacing in minutes.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 pt-2">
+        <a href="cards.html" class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold transition">
+          View Cards
+        </a>
+        <a href="index.html" class="px-6 py-3 rounded-xl border border-slate-700 hover:border-slate-500 text-slate-200 font-semibold transition">
+          Back to Hub
+        </a>
+      </div>
+    </main>
+  </body>
+</html>
