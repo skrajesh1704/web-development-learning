@@ -4,11 +4,45 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CDN Way TailWind</title>
+    <!-- Tailwind Play CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Optional: customize theme colors/fonts directly in the browser with tailwind.config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: "#38bdf8",
+            },
+          },
+        },
+      };
+    </script>
   </head>
-  <body class="min-h-screen flex items-center justify-center bg-slate-900">
-    <h1 class="text-4xl font-bold underline text-sky-400 text-center">
-      Hello World!
-    </h1>
+  <body class="min-h-screen flex items-center justify-center bg-slate-900 text-white px-4">
+    <main class="max-w-lg w-full bg-slate-800 border border-slate-700 rounded-2xl p-8 text-center space-y-6 shadow-xl">
+      <div class="space-y-2">
+        <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-500/20 text-brand">
+          Tailwind Play CDN
+        </span>
+        <h1 class="text-4xl font-bold underline text-brand">Hello World!</h1>
+        <p class="text-slate-300 text-sm">
+          Quick HTML prototypes powered by <code>cdn.tailwindcss.com</code> with zero build step.
+        </p>
+      </div>
+
+      <!-- Links to additional CDN examples -->
+      <nav class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm font-medium">
+        <a href="cards.html" class="py-2.5 px-4 rounded-lg bg-slate-700 hover:bg-sky-500 hover:text-slate-950 transition">
+          Cards Grid
+        </a>
+        <a href="navbar.html" class="py-2.5 px-4 rounded-lg bg-slate-700 hover:bg-sky-500 hover:text-slate-950 transition">
+          Navbar &amp; Hero
+        </a>
+        <a href="pricing.html" class="py-2.5 px-4 rounded-lg bg-slate-700 hover:bg-sky-500 hover:text-slate-950 transition">
+          Pricing Tiers
+        </a>
+      </nav>
+    </main>
   </body>
 </html>
