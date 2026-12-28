@@ -188,7 +188,39 @@
       </fieldset>
 
       <!-- =========================================================
-           5. SUBMIT & RESET BUTTONS
+           5. FILE UPLOAD, PATTERN & READONLY / DISABLED STATES
+           ========================================================= -->
+      <fieldset>
+        <legend>Validation &amp; Input States</legend>
+
+        <div class="field">
+          <!-- pattern validates input against a regular expression -->
+          <label for="zip">Postal Code (5 digits):</label><br />
+          <input
+            type="text"
+            id="zip"
+            name="zip"
+            pattern="[0-9]{5}"
+            placeholder="e.g. 12345"
+            title="Enter a 5-digit postal code"
+          />
+        </div>
+
+        <div class="field">
+          <!-- accept restricts selectable file types in the file picker -->
+          <label for="avatar">Profile Picture (PNG/JPEG):</label><br />
+          <input type="file" id="avatar" name="avatar" accept="image/png, image/jpeg" />
+        </div>
+
+        <div class="field">
+          <!-- readonly: submitted with form, cannot edit; disabled: ignored on submit -->
+          <label for="ref-code">Referral Code (readonly):</label><br />
+          <input type="text" id="ref-code" name="ref_code" value="WEB2026" readonly />
+        </div>
+      </fieldset>
+
+      <!-- =========================================================
+           6. SUBMIT & RESET BUTTONS
            ========================================================= -->
       <button type="submit">Submit Form</button>
       <button type="reset">Reset</button>
