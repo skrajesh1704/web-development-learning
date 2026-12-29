@@ -16,3 +16,19 @@ p {
   color: darkgoldenrod; /* Sets the text color */
   font-weight: bold;    /* Makes the text bold */
 }
+
+/* CSS Custom Properties (Variables) defined on :root are reusable anywhere */
+:root {
+  --accent-color: #2563eb;
+  --callout-bg: #eff6ff;
+}
+
+/* Box Model & CSS Variable example */
+.callout {
+  background-color: var(--callout-bg);
+  border-left: 4px solid var(--accent-color);
+  padding: 12px 16px;
+  margin-top: 16px;
+  border-radius: 6px;
+  color: #1e293b;
+}
