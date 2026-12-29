@@ -60,10 +60,27 @@
           background-color: #80d19c; /* Green on tablet */
         }
       }
+
+      /*
+        =========================================================
+        FLUID TYPOGRAPHY WITH clamp(min, preferred, max)
+        Smoothly scales font size between 1rem and 1.75rem without breakpoints.
+        =========================================================
+      */
+      .fluid-note {
+        font-size: clamp(1rem, 2.5vw, 1.75rem);
+        margin-top: 10px;
+        opacity: 0.9;
+      }
     </style>
   </head>
   <body>
     <!-- Resize the browser window to see color & alignment change across breakpoints -->
-    <div class="responsive-div">This div changes color based on the screen</div>
+    <div class="responsive-div">
+      This div changes color based on the screen
+      <p class="fluid-note">
+        This text scales smoothly using <code>clamp(1rem, 2.5vw, 1.75rem)</code>.
+      </p>
+    </div>
   </body>
 </html>
