@@ -97,6 +97,28 @@
       h3 {
         color: chartreuse;
       }
+
+      /* 13. :focus Pseudo-Class (input:focus):
+         Applies when an input receives keyboard or mouse focus. */
+      input[type="text"]:focus {
+        outline: none;
+        border-color: #14a7a5;
+        background-color: #e6fffa;
+      }
+
+      /* 14. :nth-child() Pseudo-Class (ul.zebra li:nth-child(even)):
+         Targets elements based on their position among siblings. */
+      ul.zebra li:nth-child(even) {
+        background-color: #e2e8f0;
+      }
+
+      /* 15. ::before Pseudo-Element (.note::before):
+         Inserts generated content BEFORE the element's text. */
+      .note::before {
+        content: "Note: ";
+        font-weight: bold;
+        color: #267694;
+      }
     </style>
   </head>
   <body>
@@ -175,6 +197,19 @@
     <p>
       The headings h1, h2, and h3 use the grouping selector for consistent font
       family.
+    </p>
+
+    <!-- :nth-child(even) Demo -->
+    <ul class="zebra">
+      <li>Item 1 (odd)</li>
+      <li>Item 2 (even - highlighted)</li>
+      <li>Item 3 (odd)</li>
+      <li>Item 4 (even - highlighted)</li>
+    </ul>
+
+    <!-- ::before Demo -->
+    <p class="note">
+      This paragraph gets a generated "Note: " prefix via ::before.
     </p>
   </body>
 </html>
