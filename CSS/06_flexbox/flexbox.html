@@ -205,5 +205,26 @@
         <div class="circle pastel-5">5</div>
       </div>
     </div>
+
+    <!-- 10. Flex Basis & Flex Shrink:
+         - flex-basis sets an item's initial size along the main axis before growing/shrinking.
+         - flex-shrink: 0 prevents an item from shrinking when the container gets narrow. -->
+    <div class="container">
+      <h2>10. Flex Basis &amp; Flex Shrink</h2>
+      <div class="flex-container" style="align-items: center; gap: 10px">
+        <div
+          class="pastel-1"
+          style="flex-basis: 140px; flex-shrink: 0; padding: 12px; text-align: center; font-weight: bold"
+        >
+          Fixed (shrink: 0)
+        </div>
+        <div
+          class="pastel-3"
+          style="flex: 1 1 200px; padding: 12px; text-align: center; font-weight: bold"
+        >
+          Flexible (flex: 1 1 200px)
+        </div>
+      </div>
+    </div>
   </body>
 </html>
