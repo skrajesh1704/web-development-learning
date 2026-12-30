@@ -47,3 +47,39 @@ if (items.length === 0) {
 } else {
   console.log("Array is NOT empty");
 }
+
+// Multi-branch grading with if / else if / else:
+let marks = 82;
+if (marks >= 90) {
+  console.log("Grade: A");
+} else if (marks >= 75) {
+  console.log("Grade: B");
+} else {
+  console.log("Grade: C");
+}
+
+// Switch statement (best when comparing one value against exact cases):
+let day = "Monday";
+switch (day) {
+  case "Monday":
+    console.log("Start of the work week!");
+    break;
+  case "Friday":
+    console.log("Almost weekend!");
+    break;
+  default:
+    console.log("Regular day");
+}
+
+// Ternary operator (? :) — concise one-line if/else:
+let age = 20;
+let access = age >= 18 ? "Allowed" : "Denied";
+console.log("Access:", access);
+
+// Truthy vs Falsy check (empty string "" is falsy):
+let inputName = "";
+if (inputName) {
+  console.log("Hello,", inputName);
+} else {
+  console.log("Name is required (falsy empty string)");
+}
