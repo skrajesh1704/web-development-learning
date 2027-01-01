@@ -98,3 +98,11 @@ console.log("globalSymA === globalSymB:", globalSymA === globalSymB); // true
 // Auto-boxing: JS temporarily wraps a primitive to run methods like .trim() / .toFixed()
 const rawTitle = "  javascript  ";
 console.log("Trimmed string:", rawTitle.trim(), "| length:", rawTitle.trim().length);
+
+// 10. USEFUL STRING METHODS (returns new strings, original stays unchanged)
+const phrase = "Learn Modern JavaScript";
+console.log("includes('Modern'):", phrase.includes("Modern"));     // true
+console.log("startsWith('Learn'):", phrase.startsWith("Learn"));   // true
+console.log("slice(6, 12):", phrase.slice(6, 12));                 // "Modern"
+console.log("replace:", phrase.replace("Modern", "Core"));         // "Learn Core JavaScript"
+console.log("split(' '):", phrase.split(" "));                     // ["Learn", "Modern", "JavaScript"]
