@@ -83,3 +83,21 @@ if (inputName) {
 } else {
   console.log("Name is required (falsy empty string)");
 }
+
+// Guard Clause (early return): keeps functions flat instead of nesting if/else
+function checkOrder(tea) {
+  if (!tea) {
+    return "No tea selected";
+  }
+  return `Preparing ${tea}`;
+}
+console.log(checkOrder(""));
+console.log(checkOrder("masala chai"));
+
+// Optional Chaining (?.) safely checks nested properties without crashing
+const customer = { name: "Alex", address: null };
+if (customer?.address?.city) {
+  console.log("City:", customer.address.city);
+} else {
+  console.log("City not provided (safe check with ?.)");
+}
